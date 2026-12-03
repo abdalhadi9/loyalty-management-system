@@ -1,5 +1,6 @@
 package com.abdalhadi9.loyalty_management_system.entity;
 
+import com.abdalhadi9.loyalty_management_system.exception.InsufficientPointsException;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -39,7 +40,7 @@ public class Customer {
             throw new IllegalArgumentException("Amount must be positive");
         }
         if (amount > pointBalance) {
-            throw new IllegalArgumentException("Insufficient point balance");
+            throw new InsufficientPointsException("Insufficient point balance");
         }
         this.pointBalance -= amount;
     }

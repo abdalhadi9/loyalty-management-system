@@ -1,5 +1,6 @@
 package com.abdalhadi9.loyalty_management_system.exception;
 
+import com.abdalhadi9.loyalty_management_system.entity.PointsTransaction;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -26,6 +27,10 @@ public class GlobalExceptionHandler {
             CustomerNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", ex.getMessage()));
     }
-
+    @ExceptionHandler(InsufficientPointsException.class)
+    public ResponseEntity<Map<String, String>> handleInsufficientPoints(InsufficientPointsException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("error", ex.getMessage()));
+    }
 
 }
